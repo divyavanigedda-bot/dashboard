@@ -1,0 +1,207 @@
+:root {
+  --bg: #eef2f6;
+  --panel: #ffffff;
+  --ink: #17202a;
+  --muted: #66758a;
+  --line: #d9e1ea;
+  --accent: #0f766e;
+  --blue: #2563eb;
+  --rose: #e11d48;
+  --amber: #d97706;
+  --violet: #7c3aed;
+  --shadow: 0 18px 55px rgba(35, 48, 67, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(15, 118, 110, 0.14), transparent 28rem),
+    radial-gradient(circle at top right, rgba(37, 99, 235, 0.12), transparent 26rem),
+    var(--bg);
+}
+
+.dashboard {
+  width: min(100%, 1280px);
+  margin: 0 auto;
+  padding: 28px;
+}
+
+.page-header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1,
+h2 {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  line-height: 1;
+}
+
+.date-pill {
+  min-width: 96px;
+  padding: 11px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.76);
+  color: var(--muted);
+  font-weight: 900;
+  text-align: center;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.metric-card,
+.chart-card {
+  border: 1px solid rgba(217, 225, 234, 0.9);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: var(--shadow);
+}
+
+.metric-card {
+  min-height: 132px;
+  padding: 18px;
+  display: grid;
+  align-content: space-between;
+}
+
+.metric-card span,
+.metric-card small,
+.card-heading span {
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.metric-card span,
+.card-heading span {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+.metric-card strong {
+  display: block;
+  margin: 8px 0 6px;
+  font-size: clamp(1.7rem, 4vw, 2.35rem);
+  line-height: 1;
+}
+
+.metric-card small {
+  color: var(--accent);
+}
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.chart-card {
+  min-height: 360px;
+  padding: 18px;
+}
+
+.chart-card.wide {
+  grid-column: 1 / -1;
+  min-height: 390px;
+}
+
+.card-heading {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.card-heading h2 {
+  font-size: 1.05rem;
+}
+
+.card-heading span {
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: #f0f4f8;
+  white-space: nowrap;
+}
+
+.chart-wrap {
+  position: relative;
+  height: 300px;
+}
+
+.wide .chart-wrap {
+  height: 312px;
+}
+
+canvas {
+  max-width: 100%;
+}
+
+@media (max-width: 920px) {
+  .metrics,
+  .chart-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .chart-card.wide {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .dashboard {
+    padding: 16px;
+  }
+
+  .page-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .date-pill {
+    text-align: left;
+  }
+
+  .metrics,
+  .chart-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-card,
+  .chart-card.wide {
+    min-height: 330px;
+  }
+
+  .chart-wrap,
+  .wide .chart-wrap {
+    height: 250px;
+  }
+}

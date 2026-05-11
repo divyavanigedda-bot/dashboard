@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sales Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="dashboard">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">Sales Analytics</p>
+        <h1>Revenue Dashboard</h1>
+      </div>
+      <div class="date-pill">FY 2026</div>
+    </header>
+
+    <section class="metrics" aria-label="Sales summary">
+      <article class="metric-card">
+        <span>Total Revenue</span>
+        <strong>$1.28M</strong>
+        <small>+18.4% vs last year</small>
+      </article>
+      <article class="metric-card">
+        <span>Orders</span>
+        <strong>18,742</strong>
+        <small>+9.1% vs last year</small>
+      </article>
+      <article class="metric-card">
+        <span>Average Order</span>
+        <strong>$68.31</strong>
+        <small>+4.7% vs last year</small>
+      </article>
+      <article class="metric-card">
+        <span>Conversion Rate</span>
+        <strong>6.8%</strong>
+        <small>+1.2 pts vs last year</small>
+      </article>
+    </section>
+
+    <section class="chart-grid" aria-label="Sales charts">
+      <article class="chart-card wide">
+        <div class="card-heading">
+          <h2>Monthly Revenue</h2>
+          <span>Line</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="revenueChart"></canvas>
+        </div>
+      </article>
+
+      <article class="chart-card">
+        <div class="card-heading">
+          <h2>Sales by Region</h2>
+          <span>Doughnut</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="regionChart"></canvas>
+        </div>
+      </article>
+
+      <article class="chart-card">
+        <div class="card-heading">
+          <h2>Product Categories</h2>
+          <span>Bar</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="categoryChart"></canvas>
+        </div>
+      </article>
+
+      <article class="chart-card">
+        <div class="card-heading">
+          <h2>Channel Performance</h2>
+          <span>Radar</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="channelChart"></canvas>
+        </div>
+      </article>
+
+      <article class="chart-card">
+        <div class="card-heading">
+          <h2>Quarterly Profit</h2>
+          <span>Polar</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="profitChart"></canvas>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
